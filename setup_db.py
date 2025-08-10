@@ -8,20 +8,21 @@ CREATE TABLE IF NOT EXISTS music (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
     artist TEXT NOT NULL,
-    rating REAL NOT NULL
+    rating INT NOT NULL,
+    reviews INT NOT NULL
 )
 """)
 
 # sample music data
 cursor.executemany("""
-INSERT INTO music (title, artist, rating) VALUES (?, ?, ?)
+INSERT INTO music (title, artist, rating, reviews) VALUES (?, ?, ?, ?)
 """, [
-    ("Midnight City", "M83", 4.8),
-    ("Blinding Lights", "The Weeknd", 4.9),
-    ("Random Song", "Unknown Artist", 3.2),
-    ("Runaway", "Kanye West", 4.7),
-    ("Shape of You", "Ed Sheeran", 4.4),
-    ("Dreams", "Fleetwood Mac", 4.6)
+    ("Midnight City", "M83", 20, 4),
+    ("Blinding Lights", "The Weeknd", 24, 4),
+    ("Random Song", "Unknown Artist", 21, 19),
+    ("Runaway", "Kanye West", 15, 3),
+    ("Shape of You", "Ed Sheeran", 14, 5),
+    ("Dreams", "Fleetwood Mac", 25, 5)
 ])
 
 conn.commit()
